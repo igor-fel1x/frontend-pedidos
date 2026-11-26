@@ -24,11 +24,21 @@ export const ROTULOS_PAGAMENTO_TOTEM = {
   DINHEIRO: 'Dinheiro',
 };
 
-// O totem só atende consumo no local.
-export const MODALIDADE_TOTEM = 'LOCAL';
+export const MODALIDADES = {
+  LOCAL: 'LOCAL',
+  RETIRADA: 'RETIRADA',
+};
+
+export const MODALIDADE_TOTEM = MODALIDADES.LOCAL;
 
 export const ROTULOS_MODALIDADE = {
   LOCAL: 'Comer no local',
+  RETIRADA: 'Levar para viagem',
+};
+
+export const ICONES_MODALIDADE = {
+  LOCAL: 'restaurant',
+  RETIRADA: 'takeout_dining',
 };
 
 export const STATUS_PEDIDO = {
