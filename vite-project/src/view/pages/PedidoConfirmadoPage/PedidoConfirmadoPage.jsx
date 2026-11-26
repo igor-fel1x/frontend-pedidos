@@ -42,8 +42,17 @@ export function PedidoConfirmadoPage() {
               </span>
               <div className={styles.textoClube}>
                 <span className={styles.marca}>KL CLUBE</span>
-                <strong>+{vm.pontos} pontos acumulados</strong>
-                <span>Parabéns! Seus pontos já foram creditados.</span>
+                {vm.pagarNoBalcao ? (
+                  <>
+                    <strong>+{vm.pontos} pontos a receber</strong>
+                    <span>Seus pontos serão creditados após o pagamento no balcão.</span>
+                  </>
+                ) : (
+                  <>
+                    <strong>+{vm.pontos} pontos acumulados</strong>
+                    <span>Parabéns! Seus pontos já foram creditados.</span>
+                  </>
+                )}
               </div>
             </div>
           )}

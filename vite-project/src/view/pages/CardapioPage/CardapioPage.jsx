@@ -1,4 +1,4 @@
-import { MODALIDADE_TOTEM } from '../../../model/constants/pedidos.js';
+import { ICONES_MODALIDADE } from '../../../model/constants/pedidos.js';
 import { formatarMoeda, rotuloModalidade } from '../../../model/entities/pedido.js';
 import { useCardapioViewModel } from '../../../viewmodel/useCardapioViewModel.js';
 import { Botao } from '../../components/Botao/Botao.jsx';
@@ -36,6 +36,7 @@ export function CardapioPage() {
         key={produto.idProduto}
         produto={produto}
         aoAdicionar={() => vm.adicionarAoCarrinho(produto)}
+        mostrarPontos={vm.mostrarPontos}
       />
     ));
   }
@@ -44,8 +45,8 @@ export function CardapioPage() {
     <div className={styles.tela}>
       <CabecalhoTotem aoClicarLogo={vm.irParaInicio}>
         <span className={styles.modalidade}>
-          <Icone nome="restaurant" />
-          {rotuloModalidade(MODALIDADE_TOTEM)}
+          <Icone nome={ICONES_MODALIDADE[vm.modalidade] ?? 'restaurant'} />
+          {rotuloModalidade(vm.modalidade)}
         </span>
 
         <label className={styles.busca}>
@@ -58,6 +59,18 @@ export function CardapioPage() {
             onChange={evento => vm.definirBusca(evento.target.value)}
           />
         </label>
+
+        {vm.mostrarPontos && (
+          <button
+            type="button"
+            className={styles.saldo}
+            onClick={vm.irParaRecompensas}
+            aria-label={`Seus pontos: ${vm.saldoPontos}. Trocar pontos`}
+          >
+            <Icone nome="workspace_premium" />
+            {vm.saldoPontos} pts
+          </button>
+        )}
 
         <button
           type="button"
@@ -80,18 +93,20 @@ export function CardapioPage() {
             aoSelecionar={vm.selecionarCategoria}
           />
 
-          <div className={styles.trocarPontos}>
-            <button type="button" className={styles.botaoPontos} disabled title="Em breve">
-              <span className={styles.iconePontos}>
-                <Icone nome="redeem" />
-              </span>
-              <span className={styles.textoPontos}>
-                <strong>Trocar Pontos</strong>
-                <span>Em breve</span>
-              </span>
-              <Icone nome="chevron_right" />
-            </button>
-          </div>
+          {vm.mostrarPontos && (
+            <div className={styles.trocarPontos}>
+              <button type="button" className={styles.botaoPontos} onClick={vm.irParaRecompensas}>
+                <span className={styles.iconePontos}>
+                  <Icone nome="redeem" />
+                </span>
+                <span className={styles.textoPontos}>
+                  <strong>Trocar Pontos</strong>
+                  <span>Resgate recompensas</span>
+                </span>
+                <Icone nome="chevron_right" />
+              </button>
+            </div>
+          )}
         </aside>
 
         <main className={styles.grade} aria-live="polite">

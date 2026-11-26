@@ -1,0 +1,239 @@
+.tela {
+  --verde-noite: #10301f;
+  --verde-claro: #c4e8cf;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 15% 20%, rgb(196 232 207 / 45%), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgb(196 232 207 / 40%), transparent 40%),
+    var(--color-bg);
+}
+
+.bandeira {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 6px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.losango {
+  position: relative;
+  width: 22px;
+  height: 15px;
+  border-radius: 2px;
+  background: #009c3b;
+}
+
+.losango::before {
+  content: '';
+  position: absolute;
+  inset: 2px 3px;
+  background: #ffdf00;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.losango::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #002776;
+  transform: translate(-50%, -50%);
+}
+
+.folha {
+  position: absolute;
+  color: var(--verde-claro);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.tela .folhaTopo {
+  top: 14%;
+  right: 16%;
+  font-size: 120px;
+  transform: rotate(-20deg);
+}
+
+.tela .folhaBase {
+  bottom: 12%;
+  left: 12%;
+  font-size: 90px;
+  transform: rotate(160deg);
+}
+
+.conteudo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.selo {
+  display: grid;
+  grid-template-columns: repeat(2, 22px);
+  gap: 5px;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--color-primary);
+}
+
+.selo span {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+
+.selo .seloDestaque {
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.nomeMarca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.nomeMarca strong {
+  color: var(--verde-noite);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 800;
+}
+
+.nomeMarca small {
+  color: var(--color-outline);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  color: var(--verde-noite);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.titulo span {
+  color: var(--color-primary);
+}
+
+.subtitulo {
+  color: var(--color-muted);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.comecar {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  margin-top: 16px;
+  padding: 0 36px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 24px -10px rgb(31 122 76 / 60%);
+  animation:
+    flutuar 2.4s ease-in-out infinite,
+    pulsar 2.4s ease-out infinite;
+}
+
+.tela:hover .comecar {
+  background: var(--color-primary-dark);
+}
+
+.tela:focus-visible {
+  outline: none;
+}
+
+.tela:focus-visible .comecar {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.comecar .mao {
+  animation: tocar 1.2s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulsar {
+  0% {
+    box-shadow:
+      0 10px 24px -10px rgb(31 122 76 / 60%),
+      0 0 0 0 rgb(31 122 76 / 45%);
+  }
+  70% {
+    box-shadow:
+      0 10px 24px -10px rgb(31 122 76 / 60%),
+      0 0 0 18px rgb(31 122 76 / 0%);
+  }
+  100% {
+    box-shadow:
+      0 10px 24px -10px rgb(31 122 76 / 60%),
+      0 0 0 0 rgb(31 122 76 / 0%);
+  }
+}
+
+@keyframes tocar {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(3px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comecar,
+  .comecar .mao {
+    animation: none;
+  }
+}

@@ -7,7 +7,14 @@ import { ImagemProduto } from '../ImagemProduto/ImagemProduto.jsx';
 import styles from './ItemCarrinho.module.css';
 
 // Item recusado pela API (`indisponivel`): fica destacado e só pode ser removido.
-export function ItemCarrinho({ item, indisponivel = false, aoAumentar, aoDiminuir, aoRemover }) {
+export function ItemCarrinho({
+  item,
+  indisponivel = false,
+  mostrarPontos = true,
+  aoAumentar,
+  aoDiminuir,
+  aoRemover,
+}) {
   const { produto, quantidade } = item;
 
   return (
@@ -23,7 +30,7 @@ export function ItemCarrinho({ item, indisponivel = false, aoAumentar, aoDiminui
         {indisponivel ? (
           <span className={styles.aviso}>Indisponível</span>
         ) : (
-          <ChipPontos pontos={pontosDoProduto(produto) * quantidade} />
+          mostrarPontos && <ChipPontos pontos={pontosDoProduto(produto) * quantidade} />
         )}
       </div>
 

@@ -7,7 +7,7 @@ import { Icone } from '../Icone/Icone.jsx';
 import { ImagemProduto } from '../ImagemProduto/ImagemProduto.jsx';
 import styles from './ProdutoCard.module.css';
 
-export function ProdutoCard({ produto, aoAdicionar }) {
+export function ProdutoCard({ produto, aoAdicionar, mostrarPontos = true }) {
   const disponivel = estaDisponivel(produto);
 
   return (
@@ -20,7 +20,7 @@ export function ProdutoCard({ produto, aoAdicionar }) {
           icone={iconeDaCategoria(produto.categoria?.nome)}
         />
         {disponivel ? (
-          <ChipPontos className={styles.pontos} pontos={pontosDoProduto(produto)} />
+          mostrarPontos && <ChipPontos className={styles.pontos} pontos={pontosDoProduto(produto)} />
         ) : (
           <span className={`${styles.pontos} ${styles.selo}`}>Indisponível</span>
         )}

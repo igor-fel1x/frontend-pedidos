@@ -35,6 +35,7 @@ export function CarrinhoPage() {
                   key={item.produto.idProduto}
                   item={item}
                   indisponivel={item.indisponivel}
+                  mostrarPontos={vm.mostrarPontos}
                   aoAumentar={() => vm.aumentar(item.produto)}
                   aoDiminuir={() => vm.diminuir(item.produto.idProduto)}
                   aoRemover={() => vm.remover(item.produto.idProduto)}
