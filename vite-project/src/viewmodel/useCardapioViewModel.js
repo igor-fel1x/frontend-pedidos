@@ -6,6 +6,7 @@ import {
   listarProdutosDoCardapio,
 } from '../model/services/cardapioService.js';
 import { useCarrinho } from './contexts/CarrinhoContext.jsx';
+import { useCheckout } from './contexts/CheckoutContext.jsx';
 
 const MENSAGEM_ERRO = 'Não foi possível carregar o cardápio.';
 const BLOCO_INICIAL = { status: 'loading', data: [], error: null };
@@ -17,6 +18,7 @@ function mensagemDeErro(erro) {
 export function useCardapioViewModel() {
   const navigate = useNavigate();
   const carrinho = useCarrinho();
+  const { cliente, modalidade } = useCheckout();
 
   const [categorias, setCategorias] = useState(BLOCO_INICIAL);
   const [produtos, setProdutos] = useState(BLOCO_INICIAL);
@@ -92,7 +94,11 @@ export function useCardapioViewModel() {
     adicionarAoCarrinho: carrinho.adicionar,
     quantidadeNoCarrinho: carrinho.quantidadeTotal,
     valorTotalCarrinho: carrinho.valorTotal,
+    modalidade,
+    mostrarPontos: Boolean(cliente),
+    saldoPontos: cliente?.pontos ?? 0,
     irParaCarrinho: () => navigate('/totem/carrinho'),
+    irParaRecompensas: () => navigate('/totem/recompensas'),
     irParaInicio,
     recarregar,
   };

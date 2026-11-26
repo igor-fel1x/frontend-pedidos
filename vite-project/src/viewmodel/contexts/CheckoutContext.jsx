@@ -1,12 +1,13 @@
 import { createContext, useContext, useState } from 'react';
+import { MODALIDADE_TOTEM } from '../../model/constants/pedidos.js';
 
 const CheckoutContext = createContext(null);
 
 export function CheckoutProvider({ children }) {
+  const [cliente, setCliente] = useState(null);
+  const [modalidade, setModalidade] = useState(MODALIDADE_TOTEM);
   const [formaPagamento, setFormaPagamento] = useState(null);
   const [pedido, setPedido] = useState(null);
-  // Soma da pontuação dos itens, guardada antes de limpar o carrinho. Sem cliente,
-  // a API grava 0 pontos, mas a confirmação mostra essa soma (versão de demonstração).
   const [pontosDoPedido, setPontosDoPedido] = useState(0);
 
   function concluir(pedidoCriado, pontos) {
@@ -15,6 +16,8 @@ export function CheckoutProvider({ children }) {
   }
 
   function reiniciar() {
+    setCliente(null);
+    setModalidade(MODALIDADE_TOTEM);
     setFormaPagamento(null);
     setPedido(null);
     setPontosDoPedido(0);
@@ -23,6 +26,10 @@ export function CheckoutProvider({ children }) {
   return (
     <CheckoutContext.Provider
       value={{
+        cliente,
+        identificar: setCliente,
+        modalidade,
+        definirModalidade: setModalidade,
         formaPagamento,
         definirFormaPagamento: setFormaPagamento,
         pedido,

@@ -11,7 +11,7 @@ const FORMAS = FORMAS_PAGAMENTO_TOTEM.map(id => ({ id, rotulo: rotuloPagamentoTo
 export function useFormaPagamentoViewModel() {
   const navigate = useNavigate();
   const { itens, valorTotal, pontosTotal } = useCarrinho();
-  const { definirFormaPagamento, pedido } = useCheckout();
+  const { cliente, definirFormaPagamento, pedido } = useCheckout();
   const confirmarPedido = useConfirmarPedido();
 
   // Dinheiro pula a maquininha: o pedido é criado aqui, e o card mostra "Confirmando pedido...".
@@ -24,7 +24,7 @@ export function useFormaPagamentoViewModel() {
   const semItens = itens.length === 0 && !pedido;
 
   useEffect(() => {
-    if (semItens) navigate('/totem', { replace: true });
+    if (semItens) navigate('/totem/cardapio', { replace: true });
   }, [semItens, navigate]);
 
   async function escolher(forma) {
@@ -47,7 +47,7 @@ export function useFormaPagamentoViewModel() {
 
   return {
     valorTotal,
-    pontosAGanhar: pontosTotal,
+    pontosAGanhar: cliente ? pontosTotal : 0,
     formas: FORMAS,
     confirmando,
     erro,

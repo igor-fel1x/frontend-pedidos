@@ -15,7 +15,7 @@ export function usePedidoConfirmadoViewModel() {
 
   function novoPedido() {
     reiniciar();
-    navigate('/totem', { replace: true });
+    navigate('/totem/inicio', { replace: true });
   }
 
   function imprimir() {
@@ -32,7 +32,7 @@ export function usePedidoConfirmadoViewModel() {
 
   useEffect(() => {
     if (!pedido) {
-      navigate('/totem', { replace: true });
+      navigate('/totem/inicio', { replace: true });
       return;
     }
 

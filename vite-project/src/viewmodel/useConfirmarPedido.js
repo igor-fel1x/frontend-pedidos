@@ -21,7 +21,7 @@ export const MENSAGEM_VARIOS_INDISPONIVEIS =
 export function useConfirmarPedido() {
   const navigate = useNavigate();
   const carrinho = useCarrinho();
-  const { concluir } = useCheckout();
+  const { cliente, modalidade, concluir } = useCheckout();
 
   // A API informa só o primeiro produto recusado, no texto. Para marcar todos, o
   // front consulta os produtos de novo e compara com o carrinho.
@@ -43,11 +43,14 @@ export function useConfirmarPedido() {
   async function confirmar(formaPagamento) {
     try {
       const pedido = await criar({
+        idUsuario: cliente?.idUsuario,
+        modalidade,
         formaPagamento,
         observacoes: carrinho.observacao,
         itens: carrinho.itens,
       });
-      concluir(pedido, carrinho.pontosTotal);
+      const pontos = cliente ? (pedido.pontosGerados ?? carrinho.pontosTotal) : 0;
+      concluir(pedido, pontos);
       navigate('/totem/confirmado', { replace: true });
       carrinho.limpar();
       return null;

@@ -10,7 +10,7 @@ import { useConfirmarPedido } from './useConfirmarPedido.js';
 export function useMaquininhaViewModel() {
   const navigate = useNavigate();
   const carrinho = useCarrinho();
-  const { formaPagamento } = useCheckout();
+  const { cliente, formaPagamento } = useCheckout();
   const confirmarPedido = useConfirmarPedido();
 
   const [etapa, setEtapa] = useState('aguardando');
@@ -22,7 +22,7 @@ export function useMaquininhaViewModel() {
   // Depende só de `tentativa` de propósito: incluir o carrinho faria cobrar de novo.
   useEffect(() => {
     if (!formaPagamento || carrinho.itens.length === 0) {
-      navigate('/totem', { replace: true });
+      navigate('/totem/cardapio', { replace: true });
       return;
     }
 
@@ -73,7 +73,7 @@ export function useMaquininhaViewModel() {
     itens,
     descricaoItens: formatarItens(itens),
     valorTotal: carrinho.valorTotal,
-    pontosAGanhar: carrinho.pontosTotal,
+    pontosAGanhar: cliente ? carrinho.pontosTotal : 0,
     formaPagamento,
     rotuloForma: rotuloPagamentoTotem(formaPagamento),
     // Durante o POST, voltar deixaria um pedido criado com o carrinho ainda cheio.
