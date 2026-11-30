@@ -2,6 +2,7 @@ import { ICONES_MODALIDADE } from '../../../model/constants/pedidos.js';
 import { formatarMoeda, rotuloModalidade } from '../../../model/entities/pedido.js';
 import { useTrocaPontosViewModel } from '../../../viewmodel/useTrocaPontosViewModel.js';
 import { Botao } from '../../components/Botao/Botao.jsx';
+import { BotaoConta } from '../../components/BotaoConta/BotaoConta.jsx';
 import { CabecalhoTotem } from '../../components/CabecalhoTotem/CabecalhoTotem.jsx';
 import { CategoriasMenu } from '../../components/CategoriasMenu/CategoriasMenu.jsx';
 import { Icone } from '../../components/Icone/Icone.jsx';
@@ -44,6 +45,8 @@ export function TrocaPontosPage() {
         </span>
 
         <span className={styles.espaco} />
+
+        <BotaoConta identificado={vm.identificado} aoClicar={vm.irParaConta} />
 
         {vm.identificado && (
           <span className={styles.saldo}>

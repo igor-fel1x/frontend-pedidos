@@ -1,0 +1,334 @@
+.tela {
+  --verde-noite: #10301f;
+  --verde-claro: #c4e8cf;
+  --laranja-fixo: #ffdbc9;
+  --marrom-laranja: #893d00;
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+.espaco {
+  flex: 1;
+}
+
+.corpo {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  min-height: 0;
+  padding: 24px;
+}
+
+.lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.dados {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.dados strong {
+  overflow: hidden;
+  color: var(--verde-noite);
+  font-size: 18px;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saldo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--laranja-fixo);
+  color: var(--marrom-laranja);
+}
+
+.iconeSaldo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 55%);
+  font-size: 26px;
+}
+
+.saldo strong {
+  display: block;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 800;
+}
+
+.rotulo {
+  display: block;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 12px;
+}
+
+.numeros > div {
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-outline);
+}
+
+.numeros strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--verde-noite);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 800;
+}
+
+.trocar {
+  width: 100%;
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.historico {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.tituloHistorico {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tituloHistorico h2 {
+  color: var(--verde-noite);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+.contagem {
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: var(--verde-claro);
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.conteudoHistorico {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pedido {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.topoPedido {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topoPedido strong {
+  color: var(--verde-noite);
+  font-size: 16px;
+}
+
+.data {
+  color: var(--color-outline);
+  font-size: 12px;
+}
+
+.status {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: var(--color-surface-low);
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.statusPendente {
+  background: var(--pagar-balcao-bg);
+  color: var(--pagar-balcao);
+}
+
+.statusPago,
+.statusPronto {
+  background: var(--verde-claro);
+  color: var(--color-primary-dark);
+}
+
+.statusPreparo {
+  background: #fff1d6;
+  color: #8a5a00;
+}
+
+.statusConcluido {
+  background: var(--color-surface-low);
+  color: var(--color-muted);
+}
+
+.statusCancelado {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.itens {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.rodapePedido {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detalhes {
+  color: var(--color-outline);
+  font-size: 12px;
+}
+
+.pontos {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: var(--laranja-fixo);
+  color: var(--marrom-laranja);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pontosCancelados {
+  background: var(--color-surface-low);
+  color: var(--color-outline);
+  text-decoration: line-through;
+}
+
+.valor {
+  min-width: 90px;
+  color: var(--color-primary);
+  font-size: 16px;
+  text-align: right;
+}
+
+.rodapePedido .detalhes + .valor {
+  margin-left: auto;
+}
+
+.mensagem {
+  color: var(--color-muted);
+}
+
+.erro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.erro p {
+  flex: 1;
+}
+
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 0;
+  color: var(--color-outline);
+  font-size: 15px;
+}
+
+.vazio .iconeVazio {
+  font-size: 40px;
+}

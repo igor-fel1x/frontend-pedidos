@@ -99,6 +99,7 @@ export function useCardapioViewModel() {
     saldoPontos: cliente?.pontos ?? 0,
     irParaCarrinho: () => navigate('/totem/carrinho'),
     irParaRecompensas: () => navigate('/totem/recompensas'),
+    irParaConta: () => navigate(cliente ? '/totem/conta' : '/totem/identificacao'),
     irParaInicio,
     recarregar,
   };

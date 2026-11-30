@@ -19,3 +19,15 @@ export async function consultarPontos(idUsuario) {
   const resposta = await httpClient.get(`/usuarios/${idUsuario}/pontos`);
   return resposta.data.pontosAcumulados ?? 0;
 }
+
+// Quantidade de pedidos, total gasto e saldo de pontos.
+export async function buscarResumo(idUsuario) {
+  const resposta = await httpClient.get(`/usuarios/${idUsuario}/resumo`);
+  return resposta.data;
+}
+
+// Pedidos do cliente, dos mais recentes para os mais antigos.
+export async function listarPedidos(idUsuario) {
+  const resposta = await httpClient.get(`/usuarios/${idUsuario}/pedidos`);
+  return resposta.data;
+}

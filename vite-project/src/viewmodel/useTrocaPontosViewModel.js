@@ -53,5 +53,6 @@ export function useTrocaPontosViewModel() {
     irParaCardapio: () => navigate('/totem/cardapio'),
     irParaCarrinho: () => navigate('/totem/carrinho'),
     irParaIdentificacao: () => navigate('/totem/identificacao'),
+    irParaConta: () => navigate(cliente ? '/totem/conta' : '/totem/identificacao'),
   };
 }

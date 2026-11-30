@@ -2,6 +2,7 @@ import { ICONES_MODALIDADE } from '../../../model/constants/pedidos.js';
 import { formatarMoeda, rotuloModalidade } from '../../../model/entities/pedido.js';
 import { useCardapioViewModel } from '../../../viewmodel/useCardapioViewModel.js';
 import { Botao } from '../../components/Botao/Botao.jsx';
+import { BotaoConta } from '../../components/BotaoConta/BotaoConta.jsx';
 import { CabecalhoTotem } from '../../components/CabecalhoTotem/CabecalhoTotem.jsx';
 import { CategoriasMenu } from '../../components/CategoriasMenu/CategoriasMenu.jsx';
 import { Icone } from '../../components/Icone/Icone.jsx';
@@ -59,6 +60,8 @@ export function CardapioPage() {
             onChange={evento => vm.definirBusca(evento.target.value)}
           />
         </label>
+
+        <BotaoConta identificado={vm.mostrarPontos} aoClicar={vm.irParaConta} />
 
         {vm.mostrarPontos && (
           <button

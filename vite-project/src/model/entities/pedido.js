@@ -1,4 +1,21 @@
-import { ROTULOS_MODALIDADE, ROTULOS_PAGAMENTO_TOTEM } from '../constants/pedidos.js';
+import {
+  ROTULOS_MODALIDADE,
+  ROTULOS_PAGAMENTO_TOTEM,
+  ROTULOS_STATUS,
+} from '../constants/pedidos.js';
+
+export function rotuloStatus(codigo) {
+  return ROTULOS_STATUS[codigo] ?? codigo ?? '';
+}
+
+// A API devolve a data local sem fuso (ex.: 2026-11-26T01:10:00).
+export function formatarDataHora(dataHora) {
+  const data = new Date(dataHora);
+  if (Number.isNaN(data.getTime())) return '';
+  const dia = data.toLocaleDateString('pt-BR');
+  const hora = data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  return `${dia} às ${hora}`;
+}
 
 export function formatarMoeda(valor) {
   const numero = Number(valor);

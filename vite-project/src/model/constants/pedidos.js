@@ -44,6 +44,16 @@ export const ICONES_MODALIDADE = {
 export const STATUS_PEDIDO = {
   // Pedido em DINHEIRO nasce PENDENTE: o pagamento é feito no balcão.
   PENDENTE: 'PENDENTE',
+  CANCELADO: 'CANCELADO',
+};
+
+export const ROTULOS_STATUS = {
+  PENDENTE: 'Aguardando pagamento',
+  PAGO: 'Pago',
+  EM_PREPARO: 'Em preparo',
+  PRONTO_PARA_RETIRADA: 'Pronto para retirada',
+  CONCLUIDO: 'Concluído',
+  CANCELADO: 'Cancelado',
 };
 
 // Erros do POST /pedidos causados por um item do carrinho.

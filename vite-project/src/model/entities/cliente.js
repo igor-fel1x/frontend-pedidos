@@ -45,3 +45,21 @@ export function formatarTelefone(telefone) {
 export function primeiroNome(nome) {
   return (nome ?? '').trim().split(/\s+/)[0] ?? '';
 }
+
+export function iniciais(nome) {
+  const partes = (nome ?? '').trim().split(/\s+/).filter(Boolean);
+  if (partes.length === 0) return '';
+  const ultima = partes.length > 1 ? partes[partes.length - 1][0] : '';
+  return (partes[0][0] + ultima).toUpperCase();
+}
+
+// Num totem os dados aparecem para quem estiver por perto: mostra só parte deles.
+export function ocultarCpf(cpf) {
+  const d = somenteDigitos(cpf);
+  return d.length === TAMANHO_CPF ? `${d.slice(0, 3)}.***.***-${d.slice(9)}` : '';
+}
+
+export function ocultarTelefone(telefone) {
+  const d = somenteDigitos(telefone);
+  return d.length === TAMANHO_TELEFONE ? `(${d.slice(0, 2)}) *****-${d.slice(7)}` : '';
+}

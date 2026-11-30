@@ -6,6 +6,7 @@ import { CadastroClientePage } from '../view/pages/CadastroClientePage/CadastroC
 import { OndeComerPage } from '../view/pages/OndeComerPage/OndeComerPage.jsx';
 import { CardapioPage } from '../view/pages/CardapioPage/CardapioPage.jsx';
 import { TrocaPontosPage } from '../view/pages/TrocaPontosPage/TrocaPontosPage.jsx';
+import { MinhaContaPage } from '../view/pages/MinhaContaPage/MinhaContaPage.jsx';
 import { CarrinhoPage } from '../view/pages/CarrinhoPage/CarrinhoPage.jsx';
 import { FormaPagamentoPage } from '../view/pages/FormaPagamentoPage/FormaPagamentoPage.jsx';
 import { MaquininhaPage } from '../view/pages/MaquininhaPage/MaquininhaPage.jsx';
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
       { path: 'onde-comer', element: <OndeComerPage /> },
       { path: 'cardapio', element: <CardapioPage /> },
       { path: 'recompensas', element: <TrocaPontosPage /> },
+      { path: 'conta', element: <MinhaContaPage /> },
       { path: 'carrinho', element: <CarrinhoPage /> },
       { path: 'pagamento', element: <FormaPagamentoPage /> },
       { path: 'maquininha', element: <MaquininhaPage /> },
