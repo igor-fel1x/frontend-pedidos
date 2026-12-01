@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
-    "dev:web": "vite",
-    "dev:api": "node mock/server.js",
+    "api": "concurrently -k -n api,web -c cyan,magenta \"npm:mock\" \"npm:dev\"",
+    "dev": "vite",
+    "mock": "node mock/server.js",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"
